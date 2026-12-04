@@ -339,7 +339,7 @@ else ifeq ($(platform), libounce)
 	SHARED += -Wl,-soname,$(TARGET_NAME)_libretro_$(platform).nro -Wl,-Bsymbolic
 	SHARED += -Wl,--version-script=platform/libretro/link.T
 	# HAVE_LIBNX: libretro-common's mmap from malloc, no sys/mman.h
-	CFLAGS += -D__SWITCH__ -D__SWITCH2__ -DHAVE_LIBNX -DFAMEC_NO_GOTOS -I$(DEVKITPRO)/libounce/include
+	CFLAGS += -D__SWITCH__ -D__SWITCH2__ -DHAVE_LIBNX -DFAMEC_NO_GOTOS -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/portlibs/switch2/include
 	# the SH2 drc writes its code through libounce's Jit
 	# (platform/libretro/switch2_jit.c); the SVP drc is 32-bit ARM only
 	use_svpdrc = 0
